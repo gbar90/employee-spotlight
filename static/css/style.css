@@ -60,11 +60,17 @@
 }
 
 #select-button {
-    transition: transform 0.2s ease;
+    transition: all 0.3s ease;
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    border: none;
+    color: #495057;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 #select-button:hover {
     transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
 }
 
 #select-button:active {
