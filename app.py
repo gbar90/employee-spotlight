@@ -1,4 +1,4 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request
 import random
 from datetime import datetime
 
@@ -13,16 +13,12 @@ employees = [
 winners_history = []
 
 achievement_quotes = [
-    "for their exceptional leadership and innovative solutions",
-    "for going above and beyond in customer support",
-    "for outstanding teamwork and collaboration",
-    "for implementing creative solutions to complex problems",
-    "for maintaining high quality standards consistently",
-    "for mentoring and supporting team members",
-    "for driving significant process improvements",
-    "for exceptional project management skills",
-    "for bringing positive energy to the workplace",
-    "for demonstrating remarkable problem-solving abilities"
+    "Consumes enough coffee daily to keep the whole office awake for a week.",
+    "Desk setup so fancy, we're all questioning our life choices.",
+    "Tech issues mysteriously vanish when they arrive.",
+    "Has more hidden snacks than a convenience store.",
+    "Always testing or tasting the next big breakthrough in food tech.",
+    "Expert at fitting their lunch into an already overstuffed company fridge."
 ]
 
 @app.route('/update_team', methods=['POST'])
@@ -42,7 +38,7 @@ def index():
 def select_winner():
     if not employees:
         return jsonify({'error': 'No employees available'}), 400
-    
+
     winner = random.choice(employees)
     quote = random.choice(achievement_quotes)
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -51,11 +47,11 @@ def select_winner():
         'date': timestamp,
         'quote': quote
     })
-    
+
     # Keep only last 10 winners
     if len(winners_history) > 10:
         winners_history.pop()
-    
+
     return jsonify({
         'winner': winner,
         'quote': quote,
