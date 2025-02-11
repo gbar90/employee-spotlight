@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const selectButton = document.getElementById('select-button');
     const winnerName = document.getElementById('winner-name');
     const winnerQuote = document.getElementById('winner-quote');
-    const winnersHistory = document.getElementById('winners-history');
     const employeeList = document.getElementById('employee-list');
     const addEmployeeBtn = document.getElementById('add-employee');
     
@@ -18,20 +17,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function displayWinner(name, quote) {
-        winnerName.textContent = name;
-        winnerQuote.textContent = quote;
-        
-        const li = document.createElement('li');
-        li.className = 'list-group-item';
-        li.innerHTML = `
-            <strong>${name}</strong>
-            <p class="mb-1 text-muted">${quote}</p>
-        `;
-        
-        winnersHistory.insertBefore(li, winnersHistory.firstChild);
-        if (winnersHistory.children.length > 10) {
-            winnersHistory.removeChild(winnersHistory.lastChild);
-        }
+        if (winnerName) winnerName.textContent = name;
+        if (winnerQuote) winnerQuote.textContent = quote;
     }
 
     function animateSelection() {
@@ -105,20 +92,23 @@ document.addEventListener('DOMContentLoaded', function() {
             const response = await fetch('/select_winner');
             const data = await response.json();
             
-            if (response.ok) {
+            if (response.ok && data.winner && data.quote) {
                 displayWinner(data.winner, data.quote);
                 
-                winnerName.classList.add('winner-highlight');
-                setTimeout(() => {
-                    winnerName.classList.remove('winner-highlight');
-                }, 1000);
+                if (winnerName) {
+                    winnerName.classList.add('winner-highlight');
+                    setTimeout(() => {
+                        winnerName.classList.remove('winner-highlight');
+                    }, 1000);
+                }
                 
                 showConfetti();
             } else {
-                winnerName.textContent = 'Error selecting winner';
+                if (winnerName) winnerName.textContent = 'Error selecting winner';
+                console.error('Failed to select winner:', data);
             }
         } catch (error) {
-            winnerName.textContent = 'Error selecting winner';
+            if (winnerName) winnerName.textContent = 'Error selecting winner';
             console.error('Error:', error);
         } finally {
             selectButton.disabled = false;
