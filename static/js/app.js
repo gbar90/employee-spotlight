@@ -17,13 +17,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    function updateWinnersList(name, quote, timestamp) {
+    function updateWinnersList(name, quote) {
         const li = document.createElement('li');
         li.className = 'list-group-item';
         li.innerHTML = `
             <strong>${name}</strong>
             <p class="mb-1 text-muted">${quote}</p>
-            <small class="text-muted">${timestamp}</small>
         `;
         
         winnersHistory.insertBefore(li, winnersHistory.firstChild);
@@ -114,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 showConfetti();
                 
-                updateWinnersList(data.winner, data.quote, data.timestamp);
+                updateWinnersList(data.winner, data.quote);
             } else {
                 winnerName.textContent = 'Error selecting winner';
             }
