@@ -1,0 +1,49 @@
+.trophy-container {
+    transition: transform 0.3s ease-in-out;
+}
+
+.trophy-container:hover {
+    transform: scale(1.1);
+}
+
+.winner-highlight {
+    animation: highlight 1s ease-in-out;
+}
+
+@keyframes highlight {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.list-group-item {
+    transition: background-color 0.3s ease;
+}
+
+#select-button {
+    transition: transform 0.2s ease;
+}
+
+#select-button:hover {
+    transform: scale(1.05);
+}
+
+#select-button:active {
+    transform: scale(0.95);
+}
+
+.card {
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    border-top-left-radius: 15px !important;
+    border-top-right-radius: 15px !important;
+}
