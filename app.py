@@ -18,7 +18,17 @@ achievement_quotes = [
     "Tech issues mysteriously vanish when they arrive.",
     "Has more hidden snacks than a convenience store.",
     "Always testing or tasting the next big breakthrough in food tech.",
-    "Expert at fitting their lunch into an already overstuffed company fridge."
+    "Expert at fitting their lunch into an already overstuffed company fridge.",
+    "First to volunteer as a 'taste tester'—whether it's necessary or not.",
+    "Secretly running an underground snack-trading economy in the office.",
+    "Has an emotional support water bottle larger than their laptop.",
+    "Can solve any problem—except deciding what to order for lunch.",
+    "Has a personal vendetta against slow Wi-Fi.",
+    "Never seen without at least 12 different tabs open.",
+    "Knows every keyboard shortcut… but refuses to share them.",
+    "Could lead a TED Talk on office printer troubleshooting.",
+    "Their to-do list has a to-do list.",
+    "Their work setup is so advanced, NASA might be taking notes."
 ]
 
 @app.route('/update_team', methods=['POST'])
