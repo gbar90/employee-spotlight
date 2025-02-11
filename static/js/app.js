@@ -106,7 +106,6 @@ document.addEventListener('DOMContentLoaded', function() {
             if (response.ok) {
                 winnerName.textContent = data.winner;
                 winnerQuote.textContent = data.quote;
-                winnerDate.textContent = data.timestamp;
                 
                 winnerName.classList.add('winner-highlight');
                 setTimeout(() => {
