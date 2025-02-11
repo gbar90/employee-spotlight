@@ -58,6 +58,7 @@ def select_winner():
     
     return jsonify({
         'winner': winner,
+        'quote': quote,
         'timestamp': timestamp
     })
 
