@@ -60,7 +60,7 @@ body {
 
 .nav-tabs .nav-link {
     border: none;
-    color: #6c757d;
+    color: #495057;
     padding: 0.75rem 1.25rem;
 }
 
@@ -70,9 +70,21 @@ body {
     background: none;
 }
 
+.text-muted {
+    color: #495057 !important;
+}
+
+.lead {
+    color: #212529;
+}
+
 .btn {
     border-radius: 8px;
     padding: 0.5rem 1.25rem;
+}
+
+.list-group-item {
+    color: #212529;
 }
 
 .card-header {
