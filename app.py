@@ -12,6 +12,28 @@ employees = [
 
 winners_history = []
 
+achievement_quotes = [
+    "for their exceptional leadership and innovative solutions",
+    "for going above and beyond in customer support",
+    "for outstanding teamwork and collaboration",
+    "for implementing creative solutions to complex problems",
+    "for maintaining high quality standards consistently",
+    "for mentoring and supporting team members",
+    "for driving significant process improvements",
+    "for exceptional project management skills",
+    "for bringing positive energy to the workplace",
+    "for demonstrating remarkable problem-solving abilities"
+]
+
+@app.route('/update_team', methods=['POST'])
+def update_team():
+    global employees
+    new_employees = request.json.get('employees', [])
+    if new_employees:
+        employees = new_employees
+        return jsonify({'status': 'success', 'employees': employees})
+    return jsonify({'error': 'Invalid data'}), 400
+
 @app.route('/')
 def index():
     return render_template('index.html', employees=employees, winners=winners_history)
@@ -22,8 +44,13 @@ def select_winner():
         return jsonify({'error': 'No employees available'}), 400
     
     winner = random.choice(employees)
+    quote = random.choice(achievement_quotes)
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    winners_history.insert(0, {'name': winner, 'date': timestamp})
+    winners_history.insert(0, {
+        'name': winner,
+        'date': timestamp,
+        'quote': quote
+    })
     
     # Keep only last 10 winners
     if len(winners_history) > 10:
