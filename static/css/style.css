@@ -1,9 +1,42 @@
 .trophy-container {
-    transition: transform 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+    position: relative;
 }
 
 .trophy-container:hover {
     transform: scale(1.1);
+}
+
+.trophy-container i {
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.trophy-container i::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    right: -10%;
+    bottom: -10%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+    pointer-events: none;
+}
+
+.trophy-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0) 70%);
+    filter: blur(5px);
+    z-index: -1;
 }
 
 .winner-highlight {
