@@ -1,3 +1,12 @@
+body {
+    background-image: url('/static/images/shield-pattern.png');
+    background-repeat: repeat;
+    background-size: 100px auto;
+    background-position: center;
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
 .trophy-container {
     transition: all 0.3s ease-in-out;
     position: relative;
@@ -55,63 +64,24 @@
     }
 }
 
-.list-group-item {
-    transition: background-color 0.3s ease;
-}
-
-#select-button {
-    transition: all 0.3s ease;
-    background: linear-gradient(45deg, #FFD700, #FFA500);
-    border: none;
-    color: #495057;
-    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-#select-button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-}
-
-#select-button:active {
-    transform: scale(0.95);
-}
-
-body {
-    background-color: white;
-    background-image: url('/static/images/shield-pattern.png');
-    background-repeat: repeat;
-    background-size: 100px auto;
-    background-position: center;
-    opacity: 0.95;
-}
-
 .container {
     max-width: 1140px;
 }
 
-.card {
+header {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
     border-radius: 12px;
-    border: none;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    background-color: white;
-}
-
-#winner .card {
-    background-image: url('/static/images/shield-pattern.png');
-    background-repeat: repeat;
-    background-size: 50px auto;
-    background-position: center;
-}
-
-#winner .card-body {
-    background-color: rgba(255, 255, 255, 0.9);
-    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
 }
 
 .nav-tabs {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 1rem 1rem 0;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 0;
     border-bottom: 1px solid #dee2e6;
-    margin-bottom: 2rem;
 }
 
 .nav-tabs .nav-link {
@@ -126,6 +96,48 @@ body {
     background: none;
 }
 
+.tab-content {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#select-button {
+    transition: all 0.3s ease;
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    border: none;
+    color: #495057;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 1rem 2rem;
+}
+
+#select-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+#select-button:active {
+    transform: scale(0.95);
+}
+
+.list-group-item {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    margin-bottom: 0.5rem;
+    border-radius: 8px !important;
+    color: #495057;
+}
+
+
 .text-muted {
     color: #495057 !important;
 }
@@ -137,15 +149,6 @@ body {
 .btn {
     border-radius: 8px;
     padding: 0.5rem 1.25rem;
-}
-
-.list-group-item {
-    color: #495057;
-    background-color: white;
-}
-
-.card {
-    background-color: white;
 }
 
 .card-header {
@@ -161,12 +164,4 @@ h1, h2, h3, h4, h5, h6 {
 
 .display-4 {
     color: #495057;
-}
-
-#winners-history .list-group-item {
-    background-color: white;
-}
-
-#employee-list .list-group-item {
-    background-color: white;
 }
