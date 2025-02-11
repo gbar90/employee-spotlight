@@ -25,43 +25,14 @@ body {
     position: relative;
 }
 
-.trophy-container i::after {
-    content: '';
-    position: absolute;
-    top: -10%;
-    left: -10%;
-    right: -10%;
-    bottom: -10%;
-    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
-    pointer-events: none;
-}
-
-.trophy-container::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle at 50% 50%, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0) 70%);
-    filter: blur(5px);
-    z-index: -1;
+@keyframes highlight {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
 }
 
 .winner-highlight {
     animation: highlight 1s ease-in-out;
-}
-
-@keyframes highlight {
-    0% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.2);
-    }
-    100% {
-        transform: scale(1);
-    }
 }
 
 .container {
@@ -103,6 +74,10 @@ header {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
+#winner .card {
+    background-color: #ffffff;
+}
+
 .card {
     background-color: rgba(255, 255, 255, 0.95);
     border-radius: 12px;
@@ -134,9 +109,7 @@ header {
     border: 1px solid rgba(0, 0, 0, 0.125);
     margin-bottom: 0.5rem;
     border-radius: 8px !important;
-    color: #495057;
 }
-
 
 .text-muted {
     color: #495057 !important;
