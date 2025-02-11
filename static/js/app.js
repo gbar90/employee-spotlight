@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const selectButton = document.getElementById('select-button');
     const winnerName = document.getElementById('winner-name');
     const winnerQuote = document.getElementById('winner-quote');
-    const winnerDate = document.getElementById('winner-date');
     const winnersHistory = document.getElementById('winners-history');
     const employeeList = document.getElementById('employee-list');
     const addEmployeeBtn = document.getElementById('add-employee');
@@ -96,7 +95,6 @@ document.addEventListener('DOMContentLoaded', function() {
         isSelecting = true;
         
         selectButton.disabled = true;
-        winnerDate.textContent = '';
         winnerQuote.textContent = '';
         
         try {

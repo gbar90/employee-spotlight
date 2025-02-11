@@ -41,10 +41,8 @@ def select_winner():
 
     winner = random.choice(employees)
     quote = random.choice(achievement_quotes)
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     winners_history.insert(0, {
         'name': winner,
-        'date': timestamp,
         'quote': quote
     })
 
@@ -54,8 +52,7 @@ def select_winner():
 
     return jsonify({
         'winner': winner,
-        'quote': quote,
-        'timestamp': timestamp
+        'quote': quote
     })
 
 if __name__ == '__main__':
