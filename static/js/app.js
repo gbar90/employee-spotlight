@@ -17,7 +17,10 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    function updateWinnersList(name, quote) {
+    function displayWinner(name, quote) {
+        winnerName.textContent = name;
+        winnerQuote.textContent = quote;
+        
         const li = document.createElement('li');
         li.className = 'list-group-item';
         li.innerHTML = `
@@ -103,8 +106,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const data = await response.json();
             
             if (response.ok) {
-                winnerName.textContent = data.winner;
-                winnerQuote.textContent = data.quote;
+                displayWinner(data.winner, data.quote);
                 
                 winnerName.classList.add('winner-highlight');
                 setTimeout(() => {
@@ -112,8 +114,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 }, 1000);
                 
                 showConfetti();
-                
-                updateWinnersList(data.winner, data.quote);
             } else {
                 winnerName.textContent = 'Error selecting winner';
             }
