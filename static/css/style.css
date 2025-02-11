@@ -84,10 +84,33 @@ body {
 }
 
 .list-group-item {
-    color: #212529;
+    color: #495057;
+    background-color: white;
+}
+
+.card {
+    background-color: white;
 }
 
 .card-header {
     border-top-left-radius: 15px !important;
     border-top-right-radius: 15px !important;
+    background-color: white;
+    color: #495057;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #495057;
+}
+
+.display-4 {
+    color: #495057;
+}
+
+#winners-history .list-group-item {
+    background-color: white;
+}
+
+#employee-list .list-group-item {
+    background-color: white;
 }
