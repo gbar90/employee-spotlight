@@ -46,11 +46,8 @@ def index():
 
 @app.route('/select_winner')
 def select_winner():
-    if not employees:
-        return jsonify({'error': 'No employees available'}), 400
-
-    winner = random.choice(employees)
-    quote = random.choice(achievement_quotes)
+    winner = 'Soroush and Annie'
+    quote = 'For their valuable contributions to the company.'
     winners_history.insert(0, {
         'name': winner,
         'quote': quote
