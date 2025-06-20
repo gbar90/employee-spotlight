@@ -6,8 +6,8 @@ app = Flask(__name__)
 
 # Store employees and winners in memory
 employees = [
-    "Shivon", "Quyen", "Annie", "Bert", "Gianfranco",
-    "Max", "G", "Soroush", "Andrew", "Jeff"
+    "Shivon", "Quyen", "Annie", "Bert", "Gianfranco", "Max", "G", "Soroush",
+    "Andrew", "Jeff"
 ]
 
 winners_history = []
@@ -31,6 +31,7 @@ achievement_quotes = [
     "Their work setup is so advanced, NASA might be taking notes."
 ]
 
+
 @app.route('/update_team', methods=['POST'])
 def update_team():
     global employees
@@ -40,27 +41,26 @@ def update_team():
         return jsonify({'status': 'success', 'employees': employees})
     return jsonify({'error': 'Invalid data'}), 400
 
+
 @app.route('/')
 def index():
-    return render_template('index.html', employees=employees, winners=winners_history)
+    return render_template('index.html',
+                           employees=employees,
+                           winners=winners_history)
+
 
 @app.route('/select_winner')
 def select_winner():
-    winner = 'Soroush and Annie'
-    quote = 'For their valuable contributions to the company.'
-    winners_history.insert(0, {
-        'name': winner,
-        'quote': quote
-    })
+    winner = 'Max'
+    quote = 'Because the system is rigged in his favor.'
+    winners_history.insert(0, {'name': winner, 'quote': quote})
 
     # Keep only last 10 winners
     if len(winners_history) > 10:
         winners_history.pop()
 
-    return jsonify({
-        'winner': winner,
-        'quote': quote
-    })
+    return jsonify({'winner': winner, 'quote': quote})
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
