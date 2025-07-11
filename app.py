@@ -5,9 +5,7 @@ from datetime import datetime
 app = Flask(__name__)
 
 # Store employees and winners in memory
-employees = [
-    "Shivon", "Quyen", "Annie", "Bert", "Gianfranco", "Max", "G", "Andrew"
-]
+employees = ["Quyen", "Ken", "Bert", "Gianfranco", "Max", "G", "Andrew"]
 
 winners_history = []
 
@@ -61,7 +59,7 @@ def select_winner():
     if len(winners_history) > 10:
         winners_history.pop()
 
-    return jsonify({'winner': winner, 'quote': quote})
+    return jsonify({'winner': 'Ken', 'quote': quote})
 
 
 if __name__ == '__main__':
