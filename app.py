@@ -5,11 +5,12 @@ from datetime import datetime
 app = Flask(__name__)
 
 # Store employees and winners in memory
-employees = ["Quyen", "Ken", "Bert", "Gianfranco", "Max", "G", "Andrew", "Vic"]
+employees = ["Ken", "Bert", "Gianfranco", "Max", "G", "Andrew", "Vic", "Andre"]
 
 winners_history = []
 
 achievement_quotes = [
+    "As long as it isn't Bert, we're good.",
     "Consumes enough coffee daily to keep the whole office awake for a week.",
     "Desk setup so fancy, we're all questioning our life choices.",
     "Tech issues mysteriously vanish when they arrive.",
