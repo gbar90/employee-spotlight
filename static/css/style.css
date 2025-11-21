@@ -113,6 +113,11 @@ header {
     border-radius: 8px !important;
 }
 
+.list-group-item span {
+    color: #212529;
+    font-weight: 500;
+}
+
 .text-muted {
     color: #495057 !important;
 }
