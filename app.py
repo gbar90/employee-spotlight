@@ -53,7 +53,7 @@ def select_winner():
     if not employees:
         return jsonify({'error': 'No employees available'}), 400
 
-    winner = "Bert" # random.choice(employees)
+    winner = random.choice(employees)
     quote = random.choice(achievement_quotes)
     winners_history.insert(0, {'name': winner, 'quote': quote})
 
