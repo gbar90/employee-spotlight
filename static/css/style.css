@@ -145,3 +145,24 @@ h1, h2, h3, h4, h5, h6 {
 .display-4 {
     color: #495057;
 }
+
+.secret-reset-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(200, 200, 200, 0.3);
+    border: none;
+    color: rgba(100, 100, 100, 0.4);
+    cursor: pointer;
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+}
+
+.secret-reset-btn:hover {
+    opacity: 1;
+    background-color: rgba(220, 53, 69, 0.8);
+    color: white;
+}

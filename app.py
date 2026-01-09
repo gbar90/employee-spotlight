@@ -26,6 +26,7 @@ class Winner(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     win_date = db.Column(db.DateTime, default=datetime.utcnow)
+    deleted = db.Column(db.Boolean, default=False)
 
 
 with app.app_context():
@@ -111,7 +112,7 @@ def get_leaderboard():
         Winner.name,
         db.func.count(Winner.id).label('wins'),
         db.func.max(Winner.win_date).label('last_win')
-    ).group_by(Winner.name).order_by(db.desc('wins')).all()
+    ).filter(Winner.deleted == False).group_by(Winner.name).order_by(db.desc('wins')).all()
     
     result = [
         {
@@ -123,6 +124,13 @@ def get_leaderboard():
     ]
     
     return jsonify(result)
+
+
+@app.route('/reset_leaderboard', methods=['POST'])
+def reset_leaderboard():
+    Winner.query.update({Winner.deleted: True})
+    db.session.commit()
+    return jsonify({'status': 'success', 'message': 'Leaderboard has been reset'})
 
 
 if __name__ == '__main__':

@@ -153,6 +153,32 @@ document.addEventListener('DOMContentLoaded', function() {
         loadLeaderboard();
     });
 
+    const secretResetBtn = document.getElementById('secret-reset-btn');
+    const confirmResetBtn = document.getElementById('confirm-reset');
+    const resetModal = new bootstrap.Modal(document.getElementById('resetModal'));
+
+    secretResetBtn.addEventListener('click', function() {
+        resetModal.show();
+    });
+
+    confirmResetBtn.addEventListener('click', async function() {
+        try {
+            const response = await fetch('/reset_leaderboard', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            
+            if (response.ok) {
+                resetModal.hide();
+                loadLeaderboard();
+            }
+        } catch (error) {
+            console.error('Error resetting leaderboard:', error);
+        }
+    });
+
     selectButton.addEventListener('click', async function() {
         if (isSelecting) return;
         isSelecting = true;
