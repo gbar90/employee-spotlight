@@ -29,6 +29,9 @@
             <li class="nav-item">
                 <a class="nav-link" id="team-tab" data-bs-toggle="tab" href="#team" role="tab">Team Management</a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link" id="leaderboard-tab" data-bs-toggle="tab" href="#leaderboard" role="tab">Leaderboard</a>
+            </li>
         </ul>
 
         <div class="tab-content">
@@ -46,6 +49,9 @@
                                 </div>
                                 <button id="select-button" class="btn btn-primary btn-lg">
                                     Select Winner
+                                </button>
+                                <button id="add-to-leaderboard" class="btn btn-success btn-lg ms-2" style="display: none;">
+                                    <i class="bi bi-plus-circle me-1"></i> Add to Leaderboard
                                 </button>
                             </div>
                         </div>
@@ -68,6 +74,33 @@
                             </li>
                             {% endfor %}
                         </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="leaderboard" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="bi bi-bar-chart-fill me-2"></i>Leaderboard</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="leaderboard-content">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Name</th>
+                                        <th>Wins</th>
+                                        <th>Last Win</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaderboard-body">
+                                </tbody>
+                            </table>
+                            <p id="no-winners-message" class="text-center text-muted" style="display: none;">
+                                No winners recorded yet. Select a winner and add them to the leaderboard!
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>

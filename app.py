@@ -1,10 +1,37 @@
 from flask import Flask, render_template, jsonify, request
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy.orm import DeclarativeBase
 import random
 from datetime import datetime
+import os
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+db = SQLAlchemy(model_class=Base)
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or "a secret key"
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+    "pool_recycle": 300,
+    "pool_pre_ping": True,
+}
+db.init_app(app)
 
-# Store employees and winners in memory
+
+class Winner(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    win_date = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+with app.app_context():
+    db.create_all()
+
+
 employees = [
     "Ken", "Bert", "Gianfranco", "Max", "G", "Andrew", "Jake", "Rui", "Andre"
 ]
@@ -57,11 +84,45 @@ def select_winner():
     quote = random.choice(achievement_quotes)
     winners_history.insert(0, {'name': winner, 'quote': quote})
 
-    # Keep only last 10 winners
     if len(winners_history) > 10:
         winners_history.pop()
 
     return jsonify({'winner': winner, 'quote': quote})
+
+
+@app.route('/add_to_leaderboard', methods=['POST'])
+def add_to_leaderboard():
+    data = request.json
+    winner_name = data.get('name')
+    
+    if not winner_name:
+        return jsonify({'error': 'No winner name provided'}), 400
+    
+    new_winner = Winner(name=winner_name, win_date=datetime.utcnow())
+    db.session.add(new_winner)
+    db.session.commit()
+    
+    return jsonify({'status': 'success', 'message': f'{winner_name} added to leaderboard!'})
+
+
+@app.route('/leaderboard')
+def get_leaderboard():
+    leaderboard = db.session.query(
+        Winner.name,
+        db.func.count(Winner.id).label('wins'),
+        db.func.max(Winner.win_date).label('last_win')
+    ).group_by(Winner.name).order_by(db.desc('wins')).all()
+    
+    result = [
+        {
+            'name': entry.name,
+            'wins': entry.wins,
+            'last_win': entry.last_win.strftime('%B %d, %Y') if entry.last_win else None
+        }
+        for entry in leaderboard
+    ]
+    
+    return jsonify(result)
 
 
 if __name__ == '__main__':
