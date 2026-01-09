@@ -5,8 +5,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const winnerQuote = document.getElementById('winner-quote');
     const employeeList = document.getElementById('employee-list');
     const addEmployeeBtn = document.getElementById('add-employee');
+    const addToLeaderboardBtn = document.getElementById('add-to-leaderboard');
+    const leaderboardBody = document.getElementById('leaderboard-body');
+    const noWinnersMessage = document.getElementById('no-winners-message');
+    const leaderboardTab = document.getElementById('leaderboard-tab');
     
     let isSelecting = false;
+    let currentWinner = null;
 
     function showConfetti() {
         confetti({
@@ -42,7 +47,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Team Management
     function updateTeam() {
         const employees = Array.from(document.querySelectorAll('#employee-list .list-group-item span'))
             .map(item => item.textContent.trim());
@@ -54,6 +58,66 @@ document.addEventListener('DOMContentLoaded', function() {
             },
             body: JSON.stringify({ employees }),
         });
+    }
+
+    async function loadLeaderboard() {
+        try {
+            const response = await fetch('/leaderboard');
+            const data = await response.json();
+            
+            leaderboardBody.innerHTML = '';
+            
+            if (data.length === 0) {
+                noWinnersMessage.style.display = 'block';
+                document.querySelector('#leaderboard-content table').style.display = 'none';
+            } else {
+                noWinnersMessage.style.display = 'none';
+                document.querySelector('#leaderboard-content table').style.display = 'table';
+                
+                data.forEach((entry, index) => {
+                    const row = document.createElement('tr');
+                    let rankBadge = '';
+                    if (index === 0) rankBadge = '<i class="bi bi-trophy-fill text-warning"></i>';
+                    else if (index === 1) rankBadge = '<i class="bi bi-trophy-fill text-secondary"></i>';
+                    else if (index === 2) rankBadge = '<i class="bi bi-trophy-fill" style="color: #cd7f32;"></i>';
+                    
+                    row.innerHTML = `
+                        <td>${rankBadge} ${index + 1}</td>
+                        <td>${entry.name}</td>
+                        <td><span class="badge bg-primary">${entry.wins}</span></td>
+                        <td>${entry.last_win || 'N/A'}</td>
+                    `;
+                    leaderboardBody.appendChild(row);
+                });
+            }
+        } catch (error) {
+            console.error('Error loading leaderboard:', error);
+        }
+    }
+
+    async function addToLeaderboard(name) {
+        try {
+            const response = await fetch('/add_to_leaderboard', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ name }),
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                addToLeaderboardBtn.disabled = true;
+                addToLeaderboardBtn.innerHTML = '<i class="bi bi-check-circle me-1"></i> Added!';
+                showConfetti();
+                loadLeaderboard();
+            } else {
+                console.error('Error adding to leaderboard:', data);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
     }
 
     addEmployeeBtn.addEventListener('click', function() {
@@ -79,12 +143,24 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    addToLeaderboardBtn.addEventListener('click', function() {
+        if (currentWinner) {
+            addToLeaderboard(currentWinner);
+        }
+    });
+
+    leaderboardTab.addEventListener('click', function() {
+        loadLeaderboard();
+    });
+
     selectButton.addEventListener('click', async function() {
         if (isSelecting) return;
         isSelecting = true;
         
         selectButton.disabled = true;
         winnerQuote.textContent = '';
+        addToLeaderboardBtn.style.display = 'none';
+        currentWinner = null;
         
         try {
             await animateSelection();
@@ -94,6 +170,11 @@ document.addEventListener('DOMContentLoaded', function() {
             
             if (response.ok && data.winner && data.quote) {
                 displayWinner(data.winner, data.quote);
+                currentWinner = data.winner;
+                
+                addToLeaderboardBtn.style.display = 'inline-block';
+                addToLeaderboardBtn.disabled = false;
+                addToLeaderboardBtn.innerHTML = '<i class="bi bi-plus-circle me-1"></i> Add to Leaderboard';
                 
                 if (winnerName) {
                     winnerName.classList.add('winner-highlight');
@@ -115,4 +196,6 @@ document.addEventListener('DOMContentLoaded', function() {
             isSelecting = false;
         }
     });
+
+    loadLeaderboard();
 });
