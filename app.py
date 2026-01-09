@@ -99,44 +99,55 @@ def select_winner():
 
 @app.route('/add_to_leaderboard', methods=['POST'])
 def add_to_leaderboard():
-    data = request.json
-    winner_name = data.get('name')
-    
-    if not winner_name:
-        return jsonify({'error': 'No winner name provided'}), 400
-    
-    new_winner = Winner(name=winner_name, win_date=datetime.utcnow())
-    db.session.add(new_winner)
-    db.session.commit()
-    
-    return jsonify({'status': 'success', 'message': f'{winner_name} added to leaderboard!'})
+    try:
+        data = request.json
+        winner_name = data.get('name')
+        
+        if not winner_name:
+            return jsonify({'error': 'No winner name provided'}), 400
+        
+        new_winner = Winner(name=winner_name, win_date=datetime.utcnow())
+        db.session.add(new_winner)
+        db.session.commit()
+        
+        return jsonify({'status': 'success', 'message': f'{winner_name} added to leaderboard!'})
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'error': 'Database unavailable', 'message': str(e)}), 503
 
 
 @app.route('/leaderboard')
 def get_leaderboard():
-    leaderboard = db.session.query(
-        Winner.name,
-        db.func.count(Winner.id).label('wins'),
-        db.func.max(Winner.win_date).label('last_win')
-    ).filter(Winner.deleted == False).group_by(Winner.name).order_by(db.desc('wins')).all()
-    
-    result = [
-        {
-            'name': entry.name,
-            'wins': entry.wins,
-            'last_win': entry.last_win.strftime('%B %d, %Y') if entry.last_win else None
-        }
-        for entry in leaderboard
-    ]
-    
-    return jsonify(result)
+    try:
+        leaderboard = db.session.query(
+            Winner.name,
+            db.func.count(Winner.id).label('wins'),
+            db.func.max(Winner.win_date).label('last_win')
+        ).filter(Winner.deleted == False).group_by(Winner.name).order_by(db.desc('wins')).all()
+        
+        result = [
+            {
+                'name': entry.name,
+                'wins': entry.wins,
+                'last_win': entry.last_win.strftime('%B %d, %Y') if entry.last_win else None
+            }
+            for entry in leaderboard
+        ]
+        
+        return jsonify(result)
+    except Exception as e:
+        return jsonify([])
 
 
 @app.route('/reset_leaderboard', methods=['POST'])
 def reset_leaderboard():
-    Winner.query.update({Winner.deleted: True})
-    db.session.commit()
-    return jsonify({'status': 'success', 'message': 'Leaderboard has been reset'})
+    try:
+        Winner.query.update({Winner.deleted: True})
+        db.session.commit()
+        return jsonify({'status': 'success', 'message': 'Leaderboard has been reset'})
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'error': 'Database unavailable', 'message': str(e)}), 503
 
 
 if __name__ == '__main__':

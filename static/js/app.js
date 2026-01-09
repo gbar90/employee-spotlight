@@ -113,6 +113,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 showConfetti();
                 loadLeaderboard();
             } else {
+                addToLeaderboardBtn.disabled = true;
+                addToLeaderboardBtn.innerHTML = '<i class="bi bi-exclamation-circle me-1"></i> Unavailable';
                 console.error('Error adding to leaderboard:', data);
             }
         } catch (error) {
