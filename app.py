@@ -4,6 +4,10 @@ from sqlalchemy.orm import DeclarativeBase
 import random
 from datetime import datetime
 import os
+import logging
+
+logging.basicConfig(level=logging.DEBUG)
+logger = logging.getLogger(__name__)
 
 
 class Base(DeclarativeBase):
@@ -14,7 +18,14 @@ db = SQLAlchemy(model_class=Base)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or "a secret key"
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
+
+database_url = os.environ.get("DATABASE_URL")
+logger.info(f"DATABASE_URL present: {database_url is not None}")
+if database_url:
+    host_part = database_url.split('@')[1].split('/')[0] if '@' in database_url else 'unknown'
+    logger.info(f"DATABASE_URL host: {host_part}")
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_recycle": 300,
     "pool_pre_ping": True,
