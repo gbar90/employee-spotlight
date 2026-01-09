@@ -29,8 +29,14 @@ class Winner(db.Model):
     deleted = db.Column(db.Boolean, default=False)
 
 
+def init_db():
+    try:
+        db.create_all()
+    except Exception as e:
+        print(f"Database initialization warning: {e}")
+
 with app.app_context():
-    db.create_all()
+    init_db()
 
 
 employees = [

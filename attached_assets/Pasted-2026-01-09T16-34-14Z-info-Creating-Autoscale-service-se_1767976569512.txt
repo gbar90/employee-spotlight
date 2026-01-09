@@ -1,0 +1,32 @@
+2026-01-09T16:34:14Z info: Creating Autoscale service
+    self._call_for_binds(bind_key, "create_all")
+    return _ConnectionFairy._checkout(self)
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3298, in raw_connection
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 146, in __init__
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+    self._dbapi_connection = engine.raw_connection()
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/gunicorn/arbiter.py", line 608, in spawn_worker
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/gunicorn/arbiter.py", line 608, in spawn_worker
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 622, in connect
+[2026-01-09 16:34:34 +0000] [63] [INFO] Starting gunicorn 23.0.0
+          ^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 179, in _do_get
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+[2026-01-09 16:34:39 +0000] [74] [ERROR] Exception in worker process
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 674, in __init__
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 146, in __exit__
+[2026-01-09 16:34:41 +0000] [75] [ERROR] Worker (pid:80) exited with code 3
+[2026-01-09 16:34:46 +0000] [81] [INFO] Using worker: sync
+[2026-01-09 16:34:46 +0000] [81] [INFO] Listening at: http://0.0.0.0:5000 (81)
+Traceback (most recent call last):
+    return _ConnectionFairy._checkout(self)
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 1263, in _checkout
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+           ^^^^^^^^^^^^^^
+2026-01-09T16:35:27Z error: The deployment is crash looping. This can happen if the run command fails or exits immediately after starting. Check the logs for more information.
