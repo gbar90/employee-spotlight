@@ -1,6 +1,5 @@
 from flask import Flask, render_template, jsonify, request
-from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy.orm import DeclarativeBase
+from replit import db
 import random
 from datetime import datetime
 import os
@@ -9,45 +8,30 @@ import logging
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
-
-class Base(DeclarativeBase):
-    pass
-
-
-db = SQLAlchemy(model_class=Base)
-
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or "a secret key"
 
-database_url = os.environ.get("DATABASE_URL")
-logger.info(f"DATABASE_URL present: {database_url is not None}")
-if database_url:
-    host_part = database_url.split('@')[1].split('/')[0] if '@' in database_url else 'unknown'
-    logger.info(f"DATABASE_URL host: {host_part}")
-
-app.config["SQLALCHEMY_DATABASE_URI"] = database_url
-app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
-    "pool_recycle": 300,
-    "pool_pre_ping": True,
-}
-db.init_app(app)
+logger.info("Using ReplDB Key-Value storage for leaderboard")
 
 
-class Winner(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
-    win_date = db.Column(db.DateTime, default=datetime.utcnow)
-    deleted = db.Column(db.Boolean, default=False)
-
-
-def init_db():
+def get_leaderboard_data():
     try:
-        db.create_all()
+        data = db.get("leaderboard", {})
+        if hasattr(data, 'value'):
+            return dict(data.value)
+        return dict(data) if data else {}
     except Exception as e:
-        print(f"Database initialization warning: {e}")
+        logger.error(f"Error getting leaderboard: {e}")
+        return {}
 
-with app.app_context():
-    init_db()
+
+def save_leaderboard_data(data):
+    try:
+        db["leaderboard"] = dict(data)
+        return True
+    except Exception as e:
+        logger.error(f"Error saving leaderboard: {e}")
+        return False
 
 
 employees = [
@@ -117,48 +101,65 @@ def add_to_leaderboard():
         if not winner_name:
             return jsonify({'error': 'No winner name provided'}), 400
         
-        new_winner = Winner(name=winner_name, win_date=datetime.utcnow())
-        db.session.add(new_winner)
-        db.session.commit()
+        leaderboard = get_leaderboard_data()
         
-        return jsonify({'status': 'success', 'message': f'{winner_name} added to leaderboard!'})
+        if winner_name in leaderboard:
+            leaderboard[winner_name]['wins'] += 1
+            leaderboard[winner_name]['last_win'] = datetime.utcnow().isoformat()
+        else:
+            leaderboard[winner_name] = {
+                'wins': 1,
+                'last_win': datetime.utcnow().isoformat()
+            }
+        
+        if save_leaderboard_data(leaderboard):
+            return jsonify({'status': 'success', 'message': f'{winner_name} added to leaderboard!'})
+        else:
+            return jsonify({'error': 'Storage unavailable', 'message': 'Could not save to leaderboard'}), 503
     except Exception as e:
-        db.session.rollback()
-        return jsonify({'error': 'Database unavailable', 'message': str(e)}), 503
+        logger.error(f"Error adding to leaderboard: {e}")
+        return jsonify({'error': 'Storage unavailable', 'message': str(e)}), 503
 
 
 @app.route('/leaderboard')
 def get_leaderboard():
     try:
-        leaderboard = db.session.query(
-            Winner.name,
-            db.func.count(Winner.id).label('wins'),
-            db.func.max(Winner.win_date).label('last_win')
-        ).filter(Winner.deleted == False).group_by(Winner.name).order_by(db.desc('wins')).all()
+        leaderboard = get_leaderboard_data()
         
-        result = [
-            {
-                'name': entry.name,
-                'wins': entry.wins,
-                'last_win': entry.last_win.strftime('%B %d, %Y') if entry.last_win else None
-            }
-            for entry in leaderboard
-        ]
+        result = []
+        for name, data in leaderboard.items():
+            last_win = data.get('last_win')
+            if last_win:
+                try:
+                    last_win_date = datetime.fromisoformat(last_win)
+                    last_win_formatted = last_win_date.strftime('%B %d, %Y')
+                except:
+                    last_win_formatted = last_win
+            else:
+                last_win_formatted = None
+                
+            result.append({
+                'name': name,
+                'wins': data.get('wins', 0),
+                'last_win': last_win_formatted
+            })
+        
+        result.sort(key=lambda x: x['wins'], reverse=True)
         
         return jsonify(result)
     except Exception as e:
+        logger.error(f"Error getting leaderboard: {e}")
         return jsonify([])
 
 
 @app.route('/reset_leaderboard', methods=['POST'])
 def reset_leaderboard():
     try:
-        Winner.query.update({Winner.deleted: True})
-        db.session.commit()
+        db["leaderboard"] = {}
         return jsonify({'status': 'success', 'message': 'Leaderboard has been reset'})
     except Exception as e:
-        db.session.rollback()
-        return jsonify({'error': 'Database unavailable', 'message': str(e)}), 503
+        logger.error(f"Error resetting leaderboard: {e}")
+        return jsonify({'error': 'Storage unavailable', 'message': str(e)}), 503
 
 
 if __name__ == '__main__':
