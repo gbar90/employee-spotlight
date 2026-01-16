@@ -158,6 +158,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const secretResetBtn = document.getElementById('secret-reset-btn');
     const confirmResetBtn = document.getElementById('confirm-reset');
     const resetModal = new bootstrap.Modal(document.getElementById('resetModal'));
+    
+    const bertWarningModal = new bootstrap.Modal(document.getElementById('bertWarningModal'));
+    const acceptRiskCheckbox = document.getElementById('acceptRiskCheckbox');
+    const confirmSelectionBtn = document.getElementById('confirm-selection');
 
     secretResetBtn.addEventListener('click', function() {
         resetModal.show();
@@ -181,10 +185,17 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    selectButton.addEventListener('click', async function() {
-        if (isSelecting) return;
+    acceptRiskCheckbox.addEventListener('change', function() {
+        confirmSelectionBtn.disabled = !this.checked;
+    });
+
+    document.getElementById('bertWarningModal').addEventListener('hidden.bs.modal', function() {
+        acceptRiskCheckbox.checked = false;
+        confirmSelectionBtn.disabled = true;
+    });
+
+    async function performWinnerSelection() {
         isSelecting = true;
-        
         selectButton.disabled = true;
         winnerQuote.textContent = '';
         addToLeaderboardBtn.style.display = 'none';
@@ -223,6 +234,16 @@ document.addEventListener('DOMContentLoaded', function() {
             selectButton.disabled = false;
             isSelecting = false;
         }
+    }
+
+    selectButton.addEventListener('click', function() {
+        if (isSelecting) return;
+        bertWarningModal.show();
+    });
+
+    confirmSelectionBtn.addEventListener('click', function() {
+        bertWarningModal.hide();
+        performWinnerSelection();
     });
 
     loadLeaderboard();
