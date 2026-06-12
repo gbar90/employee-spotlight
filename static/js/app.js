@@ -159,10 +159,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const confirmResetBtn = document.getElementById('confirm-reset');
     const resetModal = new bootstrap.Modal(document.getElementById('resetModal'));
     
-    const bertWarningModal = new bootstrap.Modal(document.getElementById('bertWarningModal'));
-    const acceptRiskCheckbox = document.getElementById('acceptRiskCheckbox');
-    const confirmSelectionBtn = document.getElementById('confirm-selection');
-
     secretResetBtn.addEventListener('click', function() {
         resetModal.show();
     });
@@ -183,15 +179,6 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (error) {
             console.error('Error resetting leaderboard:', error);
         }
-    });
-
-    acceptRiskCheckbox.addEventListener('change', function() {
-        confirmSelectionBtn.disabled = !this.checked;
-    });
-
-    document.getElementById('bertWarningModal').addEventListener('hidden.bs.modal', function() {
-        acceptRiskCheckbox.checked = false;
-        confirmSelectionBtn.disabled = true;
     });
 
     async function performWinnerSelection() {
@@ -238,11 +225,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     selectButton.addEventListener('click', function() {
         if (isSelecting) return;
-        bertWarningModal.show();
-    });
-
-    confirmSelectionBtn.addEventListener('click', function() {
-        bertWarningModal.hide();
         performWinnerSelection();
     });
 
