@@ -1,0 +1,11 @@
+# Replit / local state — may contain credentials (e.g. ReplDB tokens). Never publish.
+.local/
+__pycache__/
+*.pyc
+
+# Local archive backup (large, contains old .git with tokens)
+EmployeeSpotlight.zip
+
+# Editor/OS noise
+.DS_Store
+Thumbs.db
