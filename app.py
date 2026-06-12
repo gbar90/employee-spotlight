@@ -35,7 +35,7 @@ def save_leaderboard_data(data):
 
 
 employees = [
-    "Ken", "Bert", "Gianfranco", "Max", "G", "Andrew", "Jake", "Rui", "Andre", "Oscar", "Mariana"
+    "Ken", "Bert", "Gianfranco", "Max", "G", "Andrew", "Jake", "Rui", "Andre", "Oscar", "Mariana", "Bryson"
 ]
 
 winners_history = []
